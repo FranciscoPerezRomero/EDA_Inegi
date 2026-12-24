@@ -1,0 +1,11 @@
+# Datos: pesan demasiado y se regeneran con los scripts
+data/
+*.csv
+*.parquet
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
