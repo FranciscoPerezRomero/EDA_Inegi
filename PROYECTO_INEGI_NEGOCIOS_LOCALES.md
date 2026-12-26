@@ -80,8 +80,8 @@ radar-negocios-locales/
 - [*] Revisar tamaño, columnas, nulos y duplicados
 - [*] Filtrar por giros con el catálogo SCIAN (peluquerías y salones de belleza, cafeterías, restaurantes, abarrotes y misceláneas, papelerías, etc.). Verifica cada código contra el catálogo SCIAN vigente
 - [*] Normalizar el estrato de personal ocupado a categorías ordenadas
-- [ ] Definir el criterio de tamaño (micro / pequeño / mediano / grande) con una fuente oficial
-- [ ] Validar coordenadas (descartar fuera de rango) y municipios
+- [*] Definir el criterio de tamaño (micro / pequeño / mediano / grande) con una fuente oficial
+- [*] Validar coordenadas (descartar fuera de rango) y municipios
 - [ ] Descargar población por municipio (Censo) y polígonos de municipios (Marco geoestadístico)
 - [ ] Guardar versión limpia en `data/processed` en formato Parquet
 
