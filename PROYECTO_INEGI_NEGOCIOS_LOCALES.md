@@ -55,17 +55,15 @@ radar-negocios-locales/
 │   ├── interim/             # Datos limpios intermedios
 │   └── processed/           # Tablas finales para gráficas (en Parquet, conserva los tipos)
 ├── notebooks/
-│   ├── 01_descarga_y_exploracion.ipynb
-│   ├── 02_limpieza.ipynb
-│   ├── 03_analisis_denue.ipynb
-│   └── 04_mapa_interactivo.ipynb
-├── src/
-│   ├── descarga.py          # Descarga reproducible
-│   ├── limpieza.py          # Funciones de limpieza
-│   └── scian.py             # Diccionario de giros que se analizan
+│   └── estudio_mercado.ipynb  # Análisis, gráficas y mapa
+├── scripts/
+│   ├── limpieza.py          # Lee y limpia el DENUE de todos los estados
+│   ├── analisis.py          # Filtra los giros de interés
+│   └── procesamiento.py     # Clasifica los negocios por tamaño
 ├── outputs/
-│   ├── figuras/
-│   └── mapa_negocios.html   # Se publica con GitHub Pages
+│   └── figuras/             # Gráficas del README
+├── docs/
+│   └── index.html           # Mapa interactivo (GitHub Pages)
 ├── README.md                # La historia, con hallazgos y gráficas
 └── requirements.txt
 ```
@@ -76,23 +74,27 @@ radar-negocios-locales/
 
 ### Semana 1 — Datos y limpieza
 
-- [*] Descargar DENUE de Tlaxcala, Puebla, Hidalgo y CDMX
+- [*] Descargar DENUE de Tlaxcala y CDMX (Puebla e Hidalgo quedan para una siguiente versión)
 - [*] Revisar tamaño, columnas, nulos y duplicados
 - [*] Filtrar por giros con el catálogo SCIAN (peluquerías y salones de belleza, cafeterías, restaurantes, abarrotes y misceláneas, papelerías, etc.). Verifica cada código contra el catálogo SCIAN vigente
 - [*] Normalizar el estrato de personal ocupado a categorías ordenadas
 - [*] Definir el criterio de tamaño (micro / pequeño / mediano / grande) con una fuente oficial
 - [*] Validar coordenadas (descartar fuera de rango) y municipios
-- [ ] Descargar población por municipio (Censo) y polígonos de municipios (Marco geoestadístico)
-- [ ] Guardar versión limpia en `data/processed` en formato Parquet
+- [*] Descargar población por municipio (Censo 2020, ITER)
+- [ ] Descargar polígonos de municipios (Marco geoestadístico), para la coropleta
+- [*] Guardar versión limpia en `data/processed` en formato Parquet
 
 ### Semana 2 — Análisis, mapa e historia
 
-- [ ] Conteo por giro y municipio, y tasa por 1,000 habitantes
-- [ ] Distribución por tamaño de negocio (gráficas con Matplotlib)
-- [ ] Comparativo entre estados
-- [ ] Mapa interactivo con Folium: puntos agrupados por giro y coropleta por densidad
-- [ ] README con 4 o 5 hallazgos claros y una gráfica por hallazgo
-- [ ] Publicar en GitHub, subir el mapa a GitHub Pages y enlazar ambos desde plicdreft.com
+- [*] Conteo por giro y municipio, y tasa por 1,000 habitantes
+- [*] Distribución por tamaño de negocio (gráficas con Matplotlib)
+- [*] Comparativo entre estados
+- [*] Presencia digital (teléfono, correo, sitio web) por giro
+- [*] Mapa interactivo con Folium: puntos agrupados por giro
+- [ ] Coropleta por densidad (requiere los polígonos de municipios y GeoPandas)
+- [*] README con 4 o 5 hallazgos claros y una gráfica por hallazgo
+- [*] Publicar en GitHub y subir el mapa a GitHub Pages
+- [ ] Enlazar el repositorio y el mapa desde plicdreft.com
 
 ---
 
@@ -136,5 +138,5 @@ Solo después de terminar el EDA:
 
 ---
 
-**Estado:** planeado
+**Estado:** publicado (versión 1: CDMX y Tlaxcala)
 **Responsable:** José Francisco Pérez Romero (Cisco)
